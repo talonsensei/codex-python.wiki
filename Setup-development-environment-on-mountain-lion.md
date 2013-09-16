@@ -158,6 +158,7 @@ We use Homebrew as a package manager and we will use VirtualEnv to set up a virt
     pip install pil                        # version 1.1.7+
     pip install xlwt                       # version 0.7.5+
     pip install python-leveshtein          # version 0.10.2+
+    pip install biopython                  # version 1.62
     
     brew tap homebrew/science 
     brew install mcl                       # version 12.135+
