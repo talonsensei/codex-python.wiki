@@ -1,3 +1,3 @@
-HowTo
-#####
-Setup a development environment on Mountain Lion
+###HowTo
+
+* [[Setup a Development Environment on Mountain Lion|Setup-a-Development-Environment-on-Mountain-Lion]]
