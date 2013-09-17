@@ -203,7 +203,7 @@ We use Homebrew as a package manager and we will use VirtualEnv to set up a virt
     exit
     ```
     
-    Now you need to modify the plist so that Apple's launchctl will properly start the database whenever the machine is restarted. Take the plist created for you by Homebrew and modify it to match what is here   
+    * Now you need to modify the plist so that Apple's launchctl will properly start the database whenever the machine is restarted. Take the plist created for you by Homebrew and modify it to match what is here   
 
     ```
     sudo cp /usr/local/Cellar/postgresql/9.2.4/homebrew.mxcl.postgresql.plist /Library/LaunchDaemons/.
@@ -230,7 +230,26 @@ We use Homebrew as a package manager and we will use VirtualEnv to set up a virt
     </dict>
     </plist>   
     ```
-    Now load the daemon. The next time the machine is restarted, the database should start automatically   
+    * If you want the database to be accessible over TCP/IP, then next you need to edit the pg_hba.conf and postgres.conf files, which should be located in `/usr/local/var/postgres/data`. First you must log in as the postgres user, then you can edit the files.   
+    ```
+    sudo su postgres
+    nano /usr/local/var/postgres/data/pg_hba.conf
+    
+    # add the line under IPv4 conections
+    host    all   all   0.0.0.0/0  trust
+    ```
+    Next, while still the postgres user, edit the postgres.conf file in the same location
+    ```
+    nano /usr/local/var/postgres/data/postgres.conf
+    
+    # Uncomment and modify the following lines
+    listen_addresses = '*'
+    port = 5432
+    
+    # Note, there are notes out there saying that the unix_socket_directory needs to be set to '/var/pgsql_sockets'. 
+    # This appears to no longer be necessary, sockets are written to '/tmp' by default and do no need to be set here
+    ```
+    * Now load the daemon. The next time the machine is restarted, the database should start automatically   
     ```
     sudo launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.postgresql.plist
     ```
