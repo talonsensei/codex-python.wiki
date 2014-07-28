@@ -10,11 +10,7 @@ APBS (Adaptive Poisson-Boltzmann Software) and the PDB2PQR standalone software p
   cd /usr/local/var/apbs-1.4/bin/   
   ln -s /usr/local/var/apbs-1.4/bin/apbs /usr/local/bin   
 ```
-* The app uses dylibs that it can't find, so make or add a DYLD_LIBRARY_PATH variable to your .bash_profile   
-```
-  export DYLD_LIBRARY_PATH=/usr/local/var/apbs-1.4/lib   
-```
-* You can also check for any other dependancies the application may have using otool   
+* Check for other dependancies the application may have using otool   
 ```   
   otool -L /usr/local/var/apbs-1.4/bin/apbs 
   /usr/local/var/apbs-1.4/bin/apbs:
@@ -34,4 +30,19 @@ APBS (Adaptive Poisson-Boltzmann Software) and the PDB2PQR standalone software p
 ```
   brew search openmpi
   brew install openmpi   
+```  
+* Homebrew installs into `/usr/local/lib` by default, but _this_ app wants thins in `/usr/lib`, so we need to alias everything ourselves.   
+```
+  sudo ln -s /usr/local/Cellar/open-mpi/1.8.1/lib/libmpi_cxx.1.dylib /usr/lib/libmpi_cxx.0.dylib   
+  sudo ln -s /usr/local/Cellar/open-mpi/1.8.1/libmpi.1.dylib /usr/lib/libmpi.0.dylib   
+  sudo ln -s /usr/local/Cellar/open-mpi/1.8.1/lib/libopen-rte.7.dylib /usr/lib/libopen-rte.0.dylib   
+  sudo ln -s /usr/local/Cellar/open-mpi/1.8.1/lib/libopen-pal.6.dylib /usr/lib/libopen-pal.0.dylib   
+```   
+* The app also doesn't seem to know where it's own libraries are, so move them into the same directory as the binary   
+```
+  cp /usr/local/var/apbs-1.4/lib/* /usr/local/var/apbs-1.4/bin/.
+```
+* Verify that everything is in the right place and that the application runs by running the test program   
+```
+  python /usr/local/var/apbs-1.4/share/apbs/tests/apbs_tester.py   
 ```
