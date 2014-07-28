@@ -47,5 +47,5 @@ APBS (Adaptive Poisson-Boltzmann Software) and the PDB2PQR standalone software p
   python /usr/local/var/apbs-1.4/share/apbs/tests/apbs_tester.py   
 ```
 * Other links that were helpful in figuring this out, even though not directly usable:   
-  [How to use dylab in OSX](http://stackoverflow.com/questions/4677044/how-to-use-dylib-in-mac-os-x-c)
+  [How to use dylab in OSX](http://stackoverflow.com/questions/4677044/how-to-use-dylib-in-mac-os-x-c)   
   [Linking and installing libraries](https://mikeash.com/pyblog/friday-qa-2009-11-06-linking-and-install-names.html)
