@@ -41,7 +41,8 @@ Instructions for building from source are [here](https://github.com/rstudio/shin
 ## Post-Install configuration    
 
 We will be using the default configuration files and settings for most things    
-* Place a shortcut to the shiny-server executable in `/usr/bin`. With OS X El Capitan and later you have to disable System Integrity Protection (SIP) first. Do this by rebooting your mac into Recovery Mode by restarting and holding down Command+R until the logo appears. Open a terminal from the Utilities menu and type "csrutil disable", reboot and then execute the command below. Don't forget to turn on SIP again immediately after, using the same procedure, now with "csrutil enable" in the terminal. 
+* Place a shortcut to the shiny-server executable in `/usr/bin`. With OS X El Capitan and later you have to disable System Integrity Protection (SIP) first. Do this by rebooting your mac into Recovery Mode by restarting and holding down Command+R until the logo appears. Open a terminal from the Utilities menu and type "csrutil disable", reboot and then execute the command below. Don't forget to turn on SIP again immediately after, using the same procedure, but now with "csrutil enable" in the terminal. 
+
   ```   
   sudo ln -s /usr/local/var/shiny-server/bin/shiny-server /usr/bin/shiny-server   
   ```    
