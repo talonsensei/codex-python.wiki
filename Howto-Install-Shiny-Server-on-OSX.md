@@ -22,7 +22,7 @@ Instructions for building from source are [here](https://github.com/rstudio/shin
    ```   
    cd shiny-server
    mkdir tmp
-   cd temp
+   cd tmp
    DIR = `pwd`
    PATH = $PATH:$DIR/../bin/
    PYTHON = `which_python`    # Python version must be 2.6.x or 2.7.x ONLY
