@@ -7,5 +7,66 @@ Move to `/usr/local/var/xabtracker_3.5` and activate the virtual environment `wo
 * Update Homebrew
 * Changed django version to 1.9.11 in minimum_pip_requirements.txt
 * Changed edit `/etc/apache2/httpd.conf` to include `LoadModule wsgi_module /usr/local/Cellar/mod_wsgi/4.5.7/libexec/mod_wsgi.so`
+* Changed postgres version to 9.6.3: `sudo su postgres -c '/usr/local/Cellar/postgresql/9.5.0/bin/initdb -D /usr/local/var/postgres/data'`
+* Postgres syntax changed: `postgres=# CREATE ROLE bfxadmin CREATEDB LOGIN PASSWORD 'bfx_admin' CREATEROLE;
+CREATE ROLE`
+* Skipping setting up daemons because I don't want this always running on my laptop
+* Edited the httpd-vhosts.conf file to reflect this install and fix a few apparent (?) errors
+
+```
+NameVirtualHost *:80
+
+<VirtualHost *:80>
+    WSGIDaemonProcess / processes=2 threads=15
+    WSGIApplicationGroup %{GLOBAL}
+    WSGIScriptAlias / /usr/local/var/xabtracker_3.5/ri/wsgi.py
+    
+    ServerAdmin evans.markc@gmail.com
+    DocumentRoot "/usr/local/var/xabtracker_3.5"
+    ServerName localhost
+    ErrorLog "/usr/local/var/apache2/log/bali-error_log"
+    CustomLog "/usr/local/var/apache2/log/bali-access_log" common
+
+    <Directory "/usr/local/var/xabtracker_3.5/ri">
+    <Files wsgi.py>
+        Options FollowSymLinks
+        Order deny,allow
+        Allow from all
+    </Files>
+    </Directory>
+
+    <Directory "/usr/local/var/xabtracker_3.5">
+       Options FollowSymLinks
+       Order allow,deny
+       Allow from all
+    </Directory>
+
+    # This line may need to be 'admin' instead of 'smart_admin'
+    Alias "/static/admin" "/usr/local/var/xabtracker_3.5/static/smart_admin"
  
+    # This line may need to be 'admin' instead of 'smart_admin'
+    <Directory "/usr/local/var/xabtracker_3.5/static/smart_admin">
+       Options FollowSymLinks
+       Order allow,deny
+       Allow from all
+    </Directory>
+
+    Alias "/static" "/usr/local/var/xabtracker_3.5/static"
+    <Directory "/usr/local/var/xabtracker_3.5/static">
+       Options FollowSymLinks
+       Order allow,deny
+       Allow from all
+    </Directory>
+
+    Alias "/media" "/usr/local/var/xabtracker_3.5/media"
+    <Directory "/usr/local/var/xabtracker_3.5/media">
+       Options FollowSymLinks
+       Order allow,deny
+       Allow from all
+    </Directory>
+
+</VirtualHost>
+```  
+
+
 
