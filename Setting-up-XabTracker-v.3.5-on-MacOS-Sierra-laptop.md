@@ -8,7 +8,7 @@ Move to `/usr/local/var/xabtracker_3.5` and activate the virtual environment `wo
 * Changed django version to 1.9.11 in minimum_pip_requirements.txt
 * **Must change httpd version** to 2.4+ for MacOS Sierra - using 2.4.25
 * Use new flags for installing mod_wsgi: `brew install mod_wsgi --with-homebrew-httpd24`
-* Changed edit `/etc/apache2/httpd.conf` to include `LoadModule wsgi_module /usr/local/opt/mod_wsgi/libexec/mod_wsgi.so`
+* Changed edit `/usr/local/etc/apache2/2.4/httpd.conf` to include `LoadModule wsgi_module /usr/local/opt/mod_wsgi/libexec/mod_wsgi.so`
 * Changed postgres version to 9.6.3: `sudo su postgres -c '/usr/local/Cellar/postgresql/9.5.0/bin/initdb -D /usr/local/var/postgres/data'`
 * Postgres syntax changed: `postgres=# CREATE ROLE bfxadmin CREATEDB LOGIN PASSWORD 'bfx_admin' CREATEROLE;
 CREATE ROLE`
