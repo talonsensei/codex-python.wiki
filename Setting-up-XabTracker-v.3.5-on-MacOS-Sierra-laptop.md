@@ -14,8 +14,6 @@ CREATE ROLE`
 * Edited the httpd-vhosts.conf file to reflect this install and fix a few apparent (?) errors
 
 ```
-NameVirtualHost *:80
-
 <VirtualHost *:80>
     WSGIDaemonProcess / processes=2 threads=15
     WSGIApplicationGroup %{GLOBAL}
@@ -29,6 +27,7 @@ NameVirtualHost *:80
 
     <Directory "/usr/local/var/xabtracker_3.5/ri">
     <Files wsgi.py>
+        Require all granted
         Options FollowSymLinks
         Order deny,allow
         Allow from all
@@ -36,6 +35,7 @@ NameVirtualHost *:80
     </Directory>
 
     <Directory "/usr/local/var/xabtracker_3.5">
+       Require all granted
        Options FollowSymLinks
        Order allow,deny
        Allow from all
@@ -46,13 +46,15 @@ NameVirtualHost *:80
  
     # This line may need to be 'admin' instead of 'smart_admin'
     <Directory "/usr/local/var/xabtracker_3.5/static/smart_admin">
+       Require all granted
        Options FollowSymLinks
        Order allow,deny
        Allow from all
     </Directory>
 
-    Alias "/static" "/usr/local/var/xabtracker_3.5/static"
+    Alias "/static" "/usr/local/var/xabtracker_3.5"
     <Directory "/usr/local/var/xabtracker_3.5/static">
+       Require all granted
        Options FollowSymLinks
        Order allow,deny
        Allow from all
@@ -60,6 +62,7 @@ NameVirtualHost *:80
 
     Alias "/media" "/usr/local/var/xabtracker_3.5/media"
     <Directory "/usr/local/var/xabtracker_3.5/media">
+       Require all granted
        Options FollowSymLinks
        Order allow,deny
        Allow from all
