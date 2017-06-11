@@ -67,6 +67,19 @@ NameVirtualHost *:80
 
 </VirtualHost>
 ```  
+* Ignored instructions about the circular nature of the Postgres db and how to dump it from Maui. A core_schema.sql already exists in support_files so just jump straight to the pg_restore step
+```pg_restore -U bfxadmin --dbname=bfxdb /usr/local/var/xabtracker_3.5/support_files/core_schema.sql```
 
-
+* Edit wsgi.py file
+```
+dev_path = '/Users/evans/.virtualenvs/devspace/'
+sys.path.insert(0,'/usr/local/var/xabtracker_3.5')
+sys.path.insert(0,'/usr/local/var/xabtracker_3.5/ri')
+```
+* Edit settings.py
+```
+BASE_PATH='/usr/local/var/xabtracker_3.5'
+ALLOWED_HOSTS = ['*'] # ex: xoma.com 
+ADMINS = (('Mark Evans', 'evans@evans.markc@gmail.com'),)
+```
 
