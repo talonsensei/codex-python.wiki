@@ -16,7 +16,7 @@ Move to `/usr/local/var/xabtracker_3.5` and activate the virtual environment `wo
 CREATE ROLE`
    - There were problems loading `core_schema.sql` in that a few tables were missing. Tried several versions of file with same effect
    - Downgraded Postgres to 9.5.7
-   - ` /usr/local/Cellar/postgresql@9.5/9.5.7/bin/pg_ctl -D /usr/local/var/postgres/data -l logfile start`
+   - `/usr/local/Cellar/postgresql@9.5/9.5.7/bin/pg_ctl -D /usr/local/var/postgresql@9.5/data -l logfile start`
    - Since this is an older version of postgres, homebrew did not symlink the bin into /usr/local/bin, so I had to add the path to .bash_profile
    - Create role syntax remains unchanged in 9.5.7 version from install guide
    - Now, running 9.5.7, load of core_schema.sql was successful without losing tables
