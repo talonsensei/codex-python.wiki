@@ -12,6 +12,10 @@ Move to `/usr/local/var/xabtracker_3.5` and activate the virtual environment `wo
 * Use new flags for installing mod_wsgi: `brew install mod_wsgi --with-homebrew-httpd24`
 * Changed edit `/usr/local/etc/apache2/2.4/httpd.conf` to include `LoadModule wsgi_module /usr/local/opt/mod_wsgi/libexec/mod_wsgi.so`
 * Changed postgres version to 9.6.3: `sudo su postgres -c '/usr/local/Cellar/postgresql/9.6.3/bin/initdb -D /usr/local/var/postgres/data'`
+   - There were problems loading `core_schema.sql` in that a few tables were missing. Tried several versions of file with same effect
+   - Downgraded Postgres to 9.5.7
+   - ` /usr/local/Cellar/postgresql@9.5/9.5.7/bin/pg_ctl -D /usr/local/var/postgres/data -l logfile start`
+
 * Postgres syntax changed: `postgres=# CREATE ROLE bfxadmin CREATEDB LOGIN PASSWORD 'bfx_admin' CREATEROLE;
 CREATE ROLE`
 * Skipping setting up daemons because I don't want this always running on my laptop
