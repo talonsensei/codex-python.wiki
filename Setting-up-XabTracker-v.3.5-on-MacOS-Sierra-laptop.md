@@ -6,6 +6,8 @@ Move to `/usr/local/var/xabtracker_3.5` and activate the virtual environment `wo
 
 * Update Homebrew
 * Changed django version to 1.9.11 in minimum_pip_requirements.txt
+ - This was problematic to troubleshoot, so downgraded install to django 1.9.2, which is what Tizona uses
+ - Also upgraded django-debug-toolbar to current version == 1.8
 * **Must change httpd version** to 2.4+ for MacOS Sierra - using 2.4.25
 * Use new flags for installing mod_wsgi: `brew install mod_wsgi --with-homebrew-httpd24`
 * Changed edit `/usr/local/etc/apache2/2.4/httpd.conf` to include `LoadModule wsgi_module /usr/local/opt/mod_wsgi/libexec/mod_wsgi.so`
@@ -43,11 +45,9 @@ CREATE ROLE`
        Allow from all
     </Directory>
 
-    # This line may need to be 'admin' instead of 'smart_admin'
-    Alias "/static/admin" "/usr/local/var/xabtracker_3.5/static/smart_admin"
+    Alias "/static/admin" "/usr/local/var/xabtracker_3.5/static/admin"
  
-    # This line may need to be 'admin' instead of 'smart_admin'
-    <Directory "/usr/local/var/xabtracker_3.5/static/smart_admin">
+    <Directory "/usr/local/var/xabtracker_3.5/static/admin">
        Require all granted
        Options FollowSymLinks
        Order allow,deny
@@ -87,4 +87,10 @@ BASE_PATH='/usr/local/var/xabtracker_3.5'
 ALLOWED_HOSTS = ['*'] # ex: xoma.com 
 ADMINS = (('Mark Evans', 'evans@evans.markc@gmail.com'),)
 ```
-
+* Had problems getting Debug toolbar and the Devserver to work.
+  - Added 'debug_toolbar.middleware.DebugToolbarMiddleware', to MIDDLEWARE_CLASSES
+  - Problems getting the runserver to serve static files. Since all of the templates include 'static' in the URL, it ends up being appended twice in the runserver, so it can't find anything. But it works fine with the Apache production server. 
+    - So ran `collectstatic`, which put all the static files in `xabtracker_3.5/static`
+    - created a copy of `xabtracker_3.5/static` at `xabtracker_3.5/httpd_static` and added `STATICFILES_DIRS = (BASE_PATH + '/httpd_static/',)` to `settings.py`
+    - created copy of `static` at `xabtracker_3.5/ri/static/static/`. With this, the runserver now serves static files properly when DEBUG = True
+    - Side effect is when `collectstatic` is run, now in `static` there is a nested copy of `static`. But as we don't anticipate changing templates, it should be okay. Everything runs clean, runserver and Apache, can even run Apache in DEBUG=True and get the debug toolbar. But will need to be careful changing any static files to make sure things are copied properly to all the necessary places.
