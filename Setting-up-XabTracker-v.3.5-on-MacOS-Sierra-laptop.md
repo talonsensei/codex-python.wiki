@@ -108,7 +108,10 @@ ADMINS = (('Mark Evans', 'evans@evans.markc@gmail.com'),)
 * Had to add initial plate layouts to database
 * Make sure to add the first antigen as Ag0 as N/A. This is used for sequencing assays.
 * Had to modify `ri/assays/data_parsers.py` methods straight_elisa_parse_file and softmax_parse_file to accommodate recent changes in the SoftMax file format, where they do not include a 'Temperature (C)' before the column numbers.
-   * So added ```col_headers1 = '123456789101112' # represents the column headers only
-                 # Then inside of the 'if values_match:' block add this
-                 if values_match.group(1).strip().replace("\t",'') == col_headers1: continue
-              ```
+   * So added    
+     ```   
+         col_headers1 = '123456789101112' # represents the column headers only   
+         # Then inside of the 'if values_match:' block add this   
+         if values_match.group(1).strip().replace("\t",'') == col_headers1: continue   
+     ```   
+
