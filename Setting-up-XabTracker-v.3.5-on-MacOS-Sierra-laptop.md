@@ -102,3 +102,13 @@ ADMINS = (('Mark Evans', 'evans@evans.markc@gmail.com'),)
     - created a copy of `xabtracker_3.5/static` at `xabtracker_3.5/httpd_static` and added `STATICFILES_DIRS = (BASE_PATH + '/httpd_static/',)` to `settings.py`
     - created copy of `static` at `xabtracker_3.5/ri/static/static/`. With this, the runserver now serves static files properly when DEBUG = True
     - Side effect is when `collectstatic` is run, now in `static` there is a nested copy of `static`. But as we don't anticipate changing templates, it should be okay. Everything runs clean, runserver and Apache, can even run Apache in DEBUG=True and get the debug toolbar. But will need to be careful changing any static files to make sure things are copied properly to all the necessary places.
+
+
+* Had to modify fabric script fab_file.py so that I could run it and generate documentation.
+* Had to add initial plate layouts to database
+* Make sure to add the first antigen as Ag0 as N/A. This is used for sequencing assays.
+* Had to modify `ri/assays/data_parsers.py` methods straight_elisa_parse_file and softmax_parse_file to accommodate recent changes in the SoftMax file format, where they do not include a 'Temperature (C)' before the column numbers.
+   * So added ```col_headers1 = '123456789101112' # represents the column headers only
+                 # Then inside of the 'if values_match:' block add this
+                 if values_match.group(1).strip().replace("\t",'') == col_headers1: continue
+              ```
