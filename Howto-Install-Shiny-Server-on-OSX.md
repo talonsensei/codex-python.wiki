@@ -23,9 +23,9 @@ Instructions for building from source are [here](https://github.com/rstudio/shin
    cd shiny-server
    mkdir tmp
    cd tmp
-   DIR = `pwd`
-   PATH = $PATH:$DIR/../bin/
-   PYTHON = `which_python`    # Python version must be 2.6.x or 2.7.x ONLY
+   DIR=`pwd`
+   PATH=$PATH:$DIR/../bin/
+   PYTHON=`which python`    # Python version must be 2.6.x or 2.7.x ONLY
    ```   
    At this point, we need to edit the file `src/launcher.cc`    
    Make all of the edits to the file that are contained in this [gist](https://gist.github.com/talonsensei/9124230) (original commit link is [here](https://github.com/nathanweeks/shiny-server/commit/d5240ef6d795dafc89c74a49d6f14d7fe0509541) )    
