@@ -33,8 +33,8 @@ Instructions for building from source are [here](https://github.com/rstudio/shin
    cmake -DCMAKE_INSTALL_PREFIX=/usr/local/var -DPYTHON="$PYTHON" ../
    make
    mkdir ../build
-   (cd .. && bin/npm --python="$PYTHON" install)
-   (cd .. && ext/node/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js --python="$PYTHON" rebuild)
+   (cd .. && ./bin/npm --python="$PYTHON" install)
+   (cd .. && ./bin/node ./ext/node/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js --python="$PYTHON" rebuild)
    sudo make install
    ```
 
