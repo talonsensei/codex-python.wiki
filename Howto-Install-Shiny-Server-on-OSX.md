@@ -34,7 +34,7 @@ Instructions for building from source are [here](https://github.com/rstudio/shin
    make
    mkdir ../build
    (cd .. && bin/npm --python="$PYTHON" install)
-   (cd .. && ext/node/lib/node_modules/npm/node_modules/node_gyp/bin/node-gyp.js --python="$PYTHON" rebuild)
+   (cd .. && ext/node/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js --python="$PYTHON" rebuild)
    sudo make install
    ```
 
